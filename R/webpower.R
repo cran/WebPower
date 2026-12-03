@@ -94,7 +94,7 @@ wp.anova <- function(k = NULL, n = NULL, f = NULL, alpha = 0.05, power = NULL,
         NOTE <- paste(NOTE, " (contrast, ", type, ")", sep = "")
     }
     METHOD <- "Power for One-way ANOVA"
-    URL <- "http://psychstat.org/anova"
+    URL <- "https://psychstat.org/anova"
     structure(list(k = k, n = n, f = f, alpha = alpha, power = power, note = NOTE, 
         method = METHOD, url = URL), class = "webpower")
 }
@@ -164,7 +164,7 @@ wp.one.prop <- function(h = NULL, n = NULL, alpha = 0.05, power = NULL,
             1 - 1e-10))$root else stop("internal error")
     METHOD <- "Power for one-sample proportion test"
     NOTE <- NULL
-    URL <- "http://psychstat.org/prop"
+    URL <- "https://psychstat.org/prop"
     structure(list(h = h, n = n, alpha = alpha, power = power, url = URL, 
         method = METHOD, note = NOTE), class = "webpower")
 }
@@ -218,7 +218,7 @@ wp.two.prop <- function(h = NULL, n = NULL, alpha = 0.05, power = NULL,
             1 - 1e-10))$root else stop("internal error")
     
     NOTE <- "Sample sizes for EACH group"
-    URL <- "http://psychstat.org/prop2p"
+    URL <- "https://psychstat.org/prop2p"
     METHOD <- "Power for two-sample proportion (equal n)"
     structure(list(h = h, n = n, alpha = alpha, power = power, url = URL, 
         method = METHOD, note = NOTE), class = "webpower")
@@ -278,7 +278,7 @@ wp.two.prop.two.n <- function(h = NULL, n1 = NULL, n2 = NULL, alpha = 0.05,
         alpha <- uniroot(function(alpha) eval(p.body) - power, c(1e-10, 
             1 - 1e-10))$root else stop("internal error")
     NOTE <- "Sample size for each group"
-    URL <- "http://psychstat.org/prop2p2n"
+    URL <- "https://psychstat.org/prop2p2n"
     METHOD <- "Power for two-sample proportion (unequal n)"
     structure(list(h = h, n1 = n1, n2 = n2, alpha = alpha, power = power, 
         url = URL, method = METHOD, note = NOTE), class = "webpower")
@@ -362,7 +362,7 @@ wp.t1 <- function(n = NULL, d = NULL, alpha = 0.05, power = NULL, type = c("two.
         NULL)
     METHOD <- paste(switch(type, one.sample = "One-sample", two.sample = "Two-sample", 
         paired = "Paired"), "t-test")
-    URL <- "http://psychstat.org/ttest"
+    URL <- "https://psychstat.org/ttest"
     structure(list(n = n, d = d, alpha = alpha, power = power, alternative = alternative, 
         note = NOTE, method = METHOD, url = URL), class = "webpower")
 }
@@ -432,7 +432,7 @@ wp.t2 <- function(n1 = NULL, n2 = NULL, d = NULL, alpha = 0.05, power = NULL,
             1 - 1e-10), tol = tol, extendInt = "upX")$root else stop("internal error", domain = NA)
     NOTE <- "n1 and n2 are number in *each* group"
     METHOD <- "Unbalanced two-sample t-test"
-    URL <- "http://psychstat.org/ttest2n"
+    URL <- "https://psychstat.org/ttest2n"
     structure(list(n1 = n1, n2 = n2, d = d, alpha = alpha, power = power, 
         alternative = alternative, note = NOTE, method = METHOD, url = URL), 
         class = "webpower")
@@ -508,7 +508,7 @@ wp.rmanova <- function(n = NULL, ng = NULL, nm = NULL, f = NULL, nscor = 1,
     if (type == 2) 
         NOTE <- "Power analysis for interaction-effect test"
     
-    URL <- "http://psychstat.org/rmanova"
+    URL <- "https://psychstat.org/rmanova"
     METHOD <- "Repeated-measures ANOVA analysis"
     structure(list(n = n, f = f, ng = ng, nm = nm, nscor = nscor, alpha = alpha, 
         power = power, note = NOTE, method = METHOD, url = URL), class = "webpower")
@@ -764,7 +764,7 @@ wp.crt2arm <- function(n = NULL, f = NULL, J = NULL, icc = NULL, power = NULL,
     
     NOTE <- "n is the number of subjects per cluster."
     METHOD <- "Cluster randomized trials with 2 arms"
-    URL <- "http://psychstat.org/crt2arm"
+    URL <- "https://psychstat.org/crt2arm"
     structure(list(J = J, n = n, f = f, icc = icc, power = power, alpha = alpha, note = NOTE, method = METHOD, url = URL), class = "webpower")
 }
 
@@ -855,7 +855,7 @@ wp.crt3arm <- function(n = NULL, f = NULL, J = NULL, icc = NULL, power = NULL,
     
     NOTE <- "n is the number of subjects per cluster."
     METHOD <- "Cluster randomized trials with 3 arms"
-    URL <- "http://psychstat.org/crt3arm"
+    URL <- "https://psychstat.org/crt3arm"
     structure(list(J = J, n = n, f = f, icc = icc, power = power, alpha = alpha, 
         note = NOTE, method = METHOD, url = URL), class = "webpower")
     
@@ -938,12 +938,12 @@ wp.mrt2arm <- function(n = NULL, f = NULL, J = NULL, tau00 = NULL, tau11 = NULL,
     if (is.null(power)) 
         power <- eval(p.body) else if (is.null(J)) 
         J <- nuniroot(function(J) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(1 + 1e-10, 1000), interval))$root else if (is.null(n)) 
-        n <- nuniroot(function(n) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(3 - 1e-10, 1e+06), interval))$root else if (is.null(f) & type == 1) 
+        n <- nuniroot(function(n) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(3 - 1e-10, 1e+06), interval))$root else if (is.null(f) & type == "main") 
         f <- nuniroot(function(f) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(1e-07, 1e+07), interval))$root else stop("internal error")
     
     NOTE <- "n is the number of subjects per cluster"
     METHOD <- "Multisite randomized trials with 2 arms"
-    URL <- "http://psychstat.org/mrt2arm"
+    URL <- "https://psychstat.org/mrt2arm"
     structure(list(J = J, n = n, f = f, tau00 = tau00, tau11 = tau11, sg2 = sg2, 
         power = power, alpha = alpha, note = NOTE, method = METHOD, url = URL), 
         class = "webpower")
@@ -1048,13 +1048,13 @@ wp.mrt3arm <- function(n = NULL, f1 = NULL, f2 = NULL, J = NULL, tau = NULL,
     if (is.null(power)) 
         power <- eval(p.body) else if (is.null(J)) 
         J <- nuniroot(function(J) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(2 - 1e-10, 1000), interval))$root else if (is.null(n)) 
-        n <- nuniroot(function(n) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(3 - 1e-10, 1e+07), interval))$root else if (is.null(f1) && type != 2) 
-        f1 <- nuniroot(function(f1) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(1e-07, 1e+07), interval))$root else if (is.null(f2) && type != 1) 
+        n <- nuniroot(function(n) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(3 - 1e-10, 1e+07), interval))$root else if (is.null(f1) && type != "treatment") 
+        f1 <- nuniroot(function(f1) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(1e-07, 1e+07), interval))$root else if (is.null(f2) && type != "main") 
         f2 <- nuniroot(function(f2) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(1e-07, 1e+07), interval))$root else stop("internal error")
     
     NOTE <- "n is the number of subjects per cluster"
     METHOD <- "Multisite randomized trials with 3 arms"
-    URL <- "http://psychstat.org/mrt3arm"
+    URL <- "https://psychstat.org/mrt3arm"
     structure(list(J = J, n = n, f1 = f1, f2 = f2, tau = tau, sg2 = sg2, 
         power = power, alpha = alpha, note = NOTE, method = METHOD, url = URL), 
         class = "webpower")
@@ -1102,7 +1102,7 @@ type=c("regular", "Cohen")){
             c(1e-10, 1 - 1e-10))$root
     else stop("internal error")
     METHOD <- "Power for multiple regression"
-    URL <- "http://psychstat.org/regression"
+    URL <- "https://psychstat.org/regression"
     structure(list(n = n, p1 = p1, p2 = p2, f2 = f2, alpha = alpha, 
         power = power, method = METHOD, url = URL), class = "webpower")
 }
@@ -1484,7 +1484,7 @@ wp.logistic <- function(n = NULL, p0 = NULL, p1 = NULL, alpha = 0.05, power = NU
     }
     
     METHOD <- "Power for logistic regression"
-    URL <- "http://psychstat.org/logistic"
+    URL <- "https://psychstat.org/logistic"
     structure(list(p0 = p0, p1 = p1, beta0 = beta0, beta1 = beta1, n = n, 
         alpha = sig.level, power = power, alternative = alternative, family = family, 
         parameter = parameter, method = METHOD, url = URL), class = "webpower")
@@ -1528,7 +1528,7 @@ wp.mediation <- function(n = NULL, power = NULL, a = 0.5, b = 0.5, varx = 1,
         alpha <- nuniroot(function(alpha) eval(p.body) - power, ifelse(rep(is.null(interval), 2), c(1e-10, 1 - 1e-10), interval))$root else stop("internal error")
     
     METHOD <- "Power for simple mediation"
-    URL <- "http://psychstat.org/mediation"
+    URL <- "https://psychstat.org/mediation"
     
     structure(list(n = n, power = power, a = a, b = b, varx = varx, varm = varm, 
         vary = vary, alpha = alpha, method = METHOD, url = URL), class = "webpower")
@@ -1681,7 +1681,7 @@ wp.correlation <- function(n = NULL, r = NULL, power = NULL, p = 0, rho0 = 0,
         alpha <- uniroot(function(alpha) eval(p.body) - power, c(1e-10, 
             1 - 1e-10))$root else stop("internal error")
     METHOD <- "Power for correlation"
-    URL <- "http://psychstat.org/correlation"
+    URL <- "https://psychstat.org/correlation"
     structure(list(n = n, r = r, alpha = alpha, power = power, alternative = alternative, 
         method = METHOD, url = URL), class = "webpower")
 }
@@ -2018,7 +2018,7 @@ wp.poisson <- function(n = NULL, exp0 = NULL, exp1 = NULL, alpha = 0.05, power =
     }
   }
   METHOD <- "Power for Poisson regression"
-  URL <- "http://psychstat.org/poisson"
+  URL <- "https://psychstat.org/poisson"
   structure(list(n = n, power = power, alpha = sig.level, exp0 = exp0,
                 exp1 = exp1, beta0 = beta0, beta1 = beta1, alternative = alternative,
                 family = family, method = METHOD,
@@ -2060,7 +2060,7 @@ function (n = NULL, df = NULL, effect = NULL, power = NULL, alpha = 0.05)
     	effect <- uniroot(function(effect) eval(p.body) - power, c(0, 1))$root
     else stop("internal error")
 	METHOD <- "Power for SEM (Satorra & Saris, 1985)"
-	URL <- "http://psychstat.org/semchisq"
+	URL <- "https://psychstat.org/semchisq"
     structure(list(n = n, df = df, effect = effect, power = power, alpha = alpha, url=URL, method=METHOD), 
         class = "webpower")
 }
@@ -2115,7 +2115,7 @@ function (n = NULL, df = NULL, rmsea0 = NULL, rmsea1 = NULL,  power = NULL, alph
             power, c(0, 1))$root
     else stop("internal error")
 	METHOD <- "Power for SEM based on RMSEA"
-	URL <- "http://psychstat.org/rmsea"
+	URL <- "https://psychstat.org/rmsea"
     structure(list(n = n, df = df, rmsea0 = rmsea0, rmsea1 = rmsea1, power = power, alpha = alpha, method=METHOD, url=URL), 
         class = "webpower")
 }
@@ -2174,7 +2174,7 @@ wp.kanova<-function (n = NULL, ndf = NULL, f = NULL, ng=NULL, alpha = 0.05, powe
 		}
     else stop("internal error")
     METHOD <- "Multiple way ANOVA analysis"
-	URL <- "http://psychstat.org/kanova"
+	URL <- "https://psychstat.org/kanova"
 	NOTE <- "Sample size is the total sample size"
     structure(list(n = n, ndf = ndf, ddf=ddf, f = f,  ng=ng, alpha = alpha, 
         power = power, method = METHOD, url=URL, note=NOTE), class = "webpower")
@@ -2215,7 +2215,7 @@ wp.anova.binary<-function(k = NULL, n = NULL, V = NULL, alpha = 0.05, power = NU
   NOTE <- "n is the total sample size"
   
   METHOD <- "One-way Analogous ANOVA with Binary Data"
-  URL <- "http://psychstat.org/anovabinary"
+  URL <- "https://psychstat.org/anovabinary"
   structure(list(k = k, n = n, V = V, alpha = alpha, power = power, 
                  note = NOTE, method = METHOD, url=URL), class = "webpower")
 }
@@ -2254,7 +2254,7 @@ wp.anova.count<-function(k = NULL, n = NULL, V = NULL, alpha = 0.05, power = NUL
   NOTE <- "n is the total sample size"
   
   METHOD <- "One-way Analogous ANOVA with Count Data"
-  URL <- "http://psychstat.org/anovacount"
+  URL <- "https://psychstat.org/anovacount"
   structure(list(k = k, n = n, V = V, alpha = alpha, power = power, note = NOTE, method = METHOD, url=URL), class = "webpower")
 }
 
@@ -2884,19 +2884,19 @@ summary.power<-function(object, ...) {
 
     # main part: parameter estimates
     cat("Basic information:\n\n")
-	if(object$out@Options$test %in% c("satorra.bentler", "yuan.bentler",
+	if(any(object$out@Options$test %in% c("satorra.bentler", "yuan.bentler",
                                   "mean.var.adjusted",
-                                  "scaled.shifted") &&
+                                  "scaled.shifted")) &&
        length(object$out@Fit@test) > 1L) {
-        scaled <- TRUE
-        if(object$out@Options$test == "scaled.shifted")
-            shifted <- TRUE
-        else
+            scaled <- TRUE
+            if("scaled.shifted" %in% object$out@Options$test)
+                shifted <- TRUE
+            else
+                shifted <- FALSE
+        } else {
+            scaled <- FALSE
             shifted <- FALSE
-    } else {
-        scaled <- FALSE
-        shifted <- FALSE
-    }
+        }
 	
 	t0.txt <- sprintf("  %-40s", "Esimation method")
     t1.txt <- sprintf("  %10s", object$out@Options$estimator)
@@ -3547,7 +3547,7 @@ function (N = NULL, rho = NULL, ra = NULL, sigmaa = NULL, rb = NULL,
         delta <- uniroot(function(delta) eval(n.body) - 
             power, 
             c(1e-10, 1e+05))$root
-    else if (is.null(N)) uniroot(function(N) eval(n.body) - 
+    else if (is.null(N)) N <-uniroot(function(N) eval(n.body) - 
             power, c(10, 1e+05))$root
     else if (is.null(rho)) 
         rho <- uniroot(function(rho) eval(n.body) - power, c(1e-10, 
@@ -3557,7 +3557,7 @@ function (N = NULL, rho = NULL, ra = NULL, sigmaa = NULL, rb = NULL,
 	NOTE <- "Based power.mmrm.ar1 in longpower (Lu, Luo, & Chen ,2008)"
   
   METHOD <- "Power for Mixed Model of Repeated Measures"
-  URL <- "http://psychstat.org/longar"
+  URL <- "https://psychstat.org/longar"
 	
     structure(list(n=N, n1 = lambda*N/(1+lambda), n2 = N/(1+lambda), rho = rho,  phi1 = phia, phi2 = phib, 
         delta = delta, alpha = alpha, 
@@ -3616,14 +3616,14 @@ power = NULL, alternative = c("two.sided", "one.sided"))
         delta <- uniroot(function(delta) eval(n.body) - 
             power, 
             c(1e-10, 1e+05))$root
-    else if (is.null(N)) uniroot(function(N) eval(n.body) - 
+    else if (is.null(N)) N <- uniroot(function(N) eval(n.body) - 
             power, c(10, 1e+05))$root
     else power <- eval(n.body)
     
     NOTE <- "Based power.mmrm in longpower (Lu, Luo, & Chen ,2008)"
   
   METHOD <- "Power for Mixed Model of Repeated Measures"
-  URL <- "http://psychstat.org/longmmrm"
+  URL <- "https://psychstat.org/longmmrm"
     structure(list(n=N, n1 = lambda*N/(1+lambda), n2 = N/(1+lambda), delta = delta, alpha = alpha, power = power, alternative = alternative,  note = NOTE, method = METHOD, url = URL), class = "webpower")
 }
 
@@ -3632,9 +3632,9 @@ wp.mc.t <- function(n = NULL, R0 = 1e+5, R1=1e+3, mu0 = 0, mu1 = 0, sd = 1,
     type = c("two.sample", "one.sample", "paired"), alternative = c("two.sided", 
         "less", "greater")) {
     
-    if (sum(sapply(list(n, mu0, R0, R1, mean, sd, skewness, kurtosis, alpha), 
+    if (sum(sapply(list(n, mu0, R0, R1, mu1, sd, skewness, kurtosis, alpha), 
         is.null)) >= 1) 
-        stop("n, mu0, mean, sd, skewness, kurtosis, and alpha cannot be NULL")
+        stop("n, mu0, mu1, sd, skewness, kurtosis, and alpha cannot be NULL")
     
     if (!is.null(alpha) && !is.numeric(alpha) || any(0 > alpha | 
         alpha > 1)) 
@@ -3725,10 +3725,10 @@ wp.mc.t <- function(n = NULL, R0 = 1e+5, R1=1e+3, mu0 = 0, mu1 = 0, sd = 1,
         NULL)
     METHOD <- paste(switch(type, one.sample = "One-sample", two.sample = "Two-sample", 
         paired = "Paired"), "t test power calculation")
-	URL <- "http://psychstat.org/tnonnormal"
+	URL <- "https://psychstat.org/tnonnormal"
     if (tsample == 2) {
         structure(list(n1 = n[1], n2 = n[2], power = power, mean1 = mu1[1], mean2 = mu1[2], sd1 = sd[1], sd2 = sd[2], skewness1 = skewness[1], skewness2 = skewness[2], 
-            kurtosis1 = kurtosis[1], kurtosis2 = kurtosis[1], alpha = alpha, 
+            kurtosis1 = kurtosis[1], kurtosis2 = kurtosis[2], alpha = alpha, 
             alternative = alternative, note = NOTE, method = METHOD, url=URL), 
             class = "webpower")
     } else if (tsample == 1) {

@@ -1,7 +1,7 @@
 Package: WebPower
 Title: Basic and Advanced Statistical Power Analysis
-Version: 0.9.4
-Date: 2023-10-13
+Version: 0.9.5
+Date: 2026-12-02
 Authors@R: c(person("Zhiyong", "Zhang", role = c("aut", "cre"),
                      email = "johnnyzhz@gmail.com"),
               person("Yujiao", "Mai", role = "aut"),
@@ -25,6 +25,6 @@ Encoding: UTF-8
 LazyLoad: yes
 LazyData: yes
 NeedsCompilation: no
-Packaged: 2023-10-13 16:34:44 UTC; ziqianxu
+Packaged: 2026-12-02 14:17:35 UTC; zzhang4
 Repository: CRAN
-Date/Publication: 2023-10-13 20:20:02 UTC
+Date/Publication: 2026-12-03 08:40:02 UTC
